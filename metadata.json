@@ -1,0 +1,6 @@
+{
+  "name": "Retrouvons-nous",
+  "description": "Un jeu de cartes intime en temps réel pour se retrouver, se comprendre et reconstruire à deux.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,13 @@
+RETROUVONS-NOUS ❤️
+====================
+
+Fichiers :
+- index.html
+- config.js
+- README.md
+
+Pour commencer rapidement :
+1. Crée un projet Supabase gratuit.
+2. Copie l'URL et la clé publique dans config.js.
+3. Dépose le dossier sur Netlify.
+4. Envoie le lien à ta partenaire.

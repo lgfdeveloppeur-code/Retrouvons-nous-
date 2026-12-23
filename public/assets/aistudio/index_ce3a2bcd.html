@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#6d28d9">
+  <title>RETROUVONS-NOUS ❤️</title>
+  <style>
+    :root{--bg:#faf7ff;--card:#fff;--text:#211b2d;--muted:#746b80;--line:#e8e0ee;--accent:#6d28d9;--soft:#f1eaff;--danger:#b42318}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fff 0%,var(--bg) 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text)}
+    .wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.brand{text-align:center;margin:10px 0 22px}.brand .heart{font-size:42px}.brand h1{margin:4px 0;font-size:30px}.brand p{color:var(--muted);margin:6px 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 30px rgba(30,20,40,.05);margin-bottom:16px}
+    .grid{display:grid;gap:12px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.pill{display:inline-flex;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}
+    label{display:block;font-weight:650;margin:13px 0 7px}input,textarea,button{font:inherit}input,textarea{width:100%;border:1px solid var(--line);border-radius:15px;padding:13px;background:#fff;color:var(--text);outline:none}textarea{min-height:125px;resize:vertical}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6d28d922}
+    button{border:0;border-radius:15px;padding:13px 16px;min-height:46px;cursor:pointer;font-weight:700}.primary{background:var(--accent);color:#fff}.secondary{background:var(--soft);color:var(--accent)}.ghost{background:#fff;border:1px solid var(--line);color:var(--text)}.danger{color:var(--danger);border-color:#f2c9c5}
+    .hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.center{text-align:center}.muted{color:var(--muted)}.small{font-size:13px}.big{font-size:22px;font-weight:800}.question{font-size:25px;line-height:1.35;margin:12px 0}.stage{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+    .progress{height:8px;background:#eee7f4;border-radius:99px;overflow:hidden;margin:14px 0 22px}.progress>div{height:100%;background:var(--accent);width:0;transition:.25s}
+    .status{padding:11px 13px;border-radius:14px;background:#f7f4f9;color:var(--muted);font-size:13px}.ok{background:#eefbf3;color:#146c38}.warn{background:#fff6e8;color:#8a4b00}
+    .choice{border:1px solid var(--line);border-radius:17px;padding:14px;text-align:left;background:#fff;cursor:pointer}.choice.selected{border-color:var(--accent);background:var(--soft)}
+    .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+    @media(max-width:520px){.grid2{grid-template-columns:1fr}.question{font-size:22px}.card{padding:18px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <div class="heart">❤️</div><h1>RETROUVONS-NOUS</h1>
+    <p>Un jeu pour se retrouver, se comprendre et reconstruire.</p>
+  </header>
+
+  <section id="home" class="card">
+    <span class="pill">2 téléphones • partie privée • temps réel</span>
+    <h2>Votre espace à deux</h2>
+    <p class="muted">Créez une partie, envoyez le code à votre partenaire, puis jouez chacun depuis votre téléphone.</p>
+    <div class="grid grid2">
+      <button id="createBtn" class="primary">Créer une partie</button>
+      <button id="joinBtn" class="secondary">Rejoindre une partie</button>
+    </div>
+    <div id="joinBox" class="hidden">
+      <label for="roomInput">Code de la partie</label>
+      <input id="roomInput" maxlength="8" placeholder="Ex. 7K4P9M">
+      <label for="joinName">Ton prénom / surnom</label>
+      <input id="joinName" maxlength="30" placeholder="Ex. Mon amour">
+      <button id="joinConfirm" class="primary" style="width:100%;margin-top:12px">Rejoindre ❤️</button>
+    </div>
+    <div id="createBox" class="hidden">
+      <label for="hostName">Ton prénom / surnom</label>
+      <input id="hostName" maxlength="30" placeholder="Ex. Prospère">
+      <button id="createConfirm" class="primary" style="width:100%;margin-top:12px">Créer notre espace</button>
+    </div>
+    <div id="homeMsg" class="status hidden" style="margin-top:14px"></div>
+  </section>
+
+  <section id="waiting" class="card hidden center">
+    <div class="big">Votre partie est prête ❤️</div>
+    <p class="muted">Envoie ce code à ta partenaire. Quand elle rejoint, vous pourrez commencer.</p>
+    <div id="roomCode" style="font-size:38px;font-weight:900;letter-spacing:.14em;margin:14px 0"></div>
+    <button id="copyBtn" class="secondary">Copier le code</button>
+    <div id="peopleStatus" class="status" style="margin-top:14px">En attente du deuxième joueur…</div>
+    <button id="startHostBtn" class="primary hidden" style="width:100%;margin-top:14px">Commencer ensemble ❤️</button>
+    <button id="leaveWaitBtn" class="ghost" style="width:100%;margin-top:10px">Quitter</button>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="card">
+      <div class="row" style="align-items:center">
+        <div><div id="stage" class="stage"></div><div id="counter" class="muted small"></div></div>
+        <div style="text-align:right"><span id="turnPill" class="pill"></span></div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div id="type" class="stage"></div>
+      <div id="question" class="question"></div>
+      <p id="hint" class="muted"></p>
+      <textarea id="answer" placeholder="Ta réponse…"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button id="passBtn" class="ghost">Passer</button>
+        <button id="submitBtn" class="primary">Envoyer ma réponse</button>
+      </div>
+      <div id="gameMsg" class="status" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <div class="big">Notre rythme</div>
+      <p class="muted small">Vous avancez ensemble. Une réponse envoyée reste cachée à l'autre jusqu'à ce que les deux aient répondu.</p>
+      <div class="row">
+        <button id="pauseBtn" class="ghost">Pause</button>
+        <button id="finishBtn" class="ghost">Voir le bilan</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="summary" class="card hidden">
+    <div class="center"><div style="font-size:48px">❤️</div><h2>Votre nouveau chapitre</h2></div>
+    <div id="summaryText"></div>
+    <div class="card" style="background:#faf7ff;margin-top:14px">
+      <b>Votre petite mission des 7 prochains jours</b>
+      <p class="muted">Choisissez une seule action concrète issue du jeu : un rendez-vous, un moment sans téléphone, une discussion, une attention ou une promesse à tenir.</p>
+    </div>
+    <button id="closeBtn" class="primary" style="width:100%">Terminer</button>
+  </section>
+
+  <section id="paused" class="card hidden center">
+    <div style="font-size:46px">🌙</div><h2>Pause à deux</h2>
+    <p class="muted">Vous pouvez reprendre quand vous êtes disponibles et disposés à vous écouter.</p>
+    <button id="resumeBtn" class="primary">Reprendre</button>
+  </section>
+
+  <div class="footer">RETROUVONS-NOUS ❤️ — prototype privé pour deux personnes</div>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+
+const $ = id => document.getElementById(id);
+const sections = ["home","waiting","game","summary","paused"];
+const show = id => sections.forEach(x => $(x).classList.toggle("hidden",x!==id));
+const msg = (id,text,kind="") => { $(id).textContent=text; $(id).className="status "+kind; };
+
+if (!SUPABASE_URL || SUPABASE_URL.includes("VOTRE_") || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes("VOTRE_")) {
+  msg("homeMsg","Configure d'abord config.js avec les deux valeurs de ton projet Supabase.","warn");
+  $("homeMsg").classList.remove("hidden");
+}
+
+const supabase = createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const questions = [
+["Nous retrouver","QUESTION","Quelle a été ta première impression de moi ?","Raconte le souvenir comme tu t'en souviens."],
+["Nous retrouver","QUESTION","Qu'est-ce qui t'a attiré(e) chez moi au début ?",""],
+["Nous retrouver","QUESTION","Quel souvenir de nos premières années te fait encore sourire ?",""],
+["Nous retrouver","QUESTION","Qu'est-ce que nous faisions autrefois que tu aimerais retrouver ?",""],
+["Nous retrouver","QUESTION","Qu'est-ce que tu penses que nous avons réussi à construire malgré les difficultés ?",""],
+["Nous retrouver","DÉFI","Décris-moi en trois mots sans parler de mon physique.","Explique pourquoi tu as choisi ces mots."],
+["Nous retrouver","QUESTION","Quel moment de notre histoire voudrais-tu revivre ?",""],
+["Nous retrouver","QUESTION","Quand te sens-tu le/la plus proche de moi ?",""],
+["Nous retrouver","QUESTION","Qu'est-ce qui te fait encore sourire quand tu penses à nous ?",""],
+["Nous retrouver","DÉFI","Regardez-vous pendant 30 secondes sans téléphone.","Puis dites chacun ce que vous avez ressenti."],
+
+["Ce qui nous a blessés","QUESTION","Quelle période de notre couple a été la plus difficile pour toi ?","Parle surtout de ton ressenti."],
+["Ce qui nous a blessés","QUESTION","Y a-t-il une chose que tu as gardée en toi trop longtemps ?",""],
+["Ce qui nous a blessés","QUESTION","À quel moment t'es-tu senti(e) incompris(e) par moi ?",""],
+["Ce qui nous a blessés","QUESTION","Qu'aurais-tu aimé recevoir de moi pendant une période difficile ?",""],
+["Ce qui nous a blessés","QUESTION","Quelle erreur de ma part t'a le plus marqué(e) ?",""],
+["Ce qui nous a blessés","QUESTION","Quelle erreur de ta part aimerais-tu pouvoir réparer ?",""],
+["Ce qui nous a blessés","QUESTION","Qu'aimerais-tu que je comprenne enfin sur ta souffrance ?",""],
+["Ce qui nous a blessés","QUESTION","Qu'est-ce qui te fait encore peur aujourd'hui dans notre relation ?",""],
+["Ce qui nous a blessés","DÉFI","Écoute l'autre deux minutes sans te défendre ni l'interrompre.","À la fin, reformule ce que tu as compris."],
+["Ce qui nous a blessés","QUESTION","De quoi as-tu besoin pour te sentir davantage en sécurité avec moi ?",""],
+
+["Nous, au-delà de la routine","QUESTION","Qu'est-ce qui te manque de la personne que tu étais avant toutes nos responsabilités ?",""],
+["Nous, au-delà de la routine","QUESTION","Qu'est-ce qui te manque de nous deux ?",""],
+["Nous, au-delà de la routine","QUESTION","Qu'aimerais-tu que nous recommencions à faire ensemble ?",""],
+["Nous, au-delà de la routine","QUESTION","Quelle petite attention de ma part aurait beaucoup d'importance pour toi ?",""],
+["Nous, au-delà de la routine","QUESTION","Quel rendez-vous aimerais-tu que nous ayons régulièrement ?",""],
+["Nous, au-delà de la routine","DÉFI","Faites chacun un compliment que vous ne dites presque jamais.","Il doit être sincère et précis."],
+["Nous, au-delà de la routine","QUESTION","Si nous avions une soirée rien que pour nous demain, comment voudrais-tu la passer ?",""],
+["Nous, au-delà de la routine","QUESTION","Qu'est-ce qui pourrait nous aider à redevenir une équipe ?",""],
+["Nous, au-delà de la routine","DÉFI","Choisissez ensemble une petite chose à faire à deux cette semaine.","Quelque chose de réaliste."],
+["Nous, au-delà de la routine","QUESTION","Quelle habitude aimerais-tu créer pour protéger notre couple ?",""],
+
+["Amour, complicité & intimité","QUESTION","Qu'est-ce qui te fait te sentir aimé(e) par moi ?",""],
+["Amour, complicité & intimité","QUESTION","Qu'est-ce qui te fait te sentir désiré(e) par moi ?",""],
+["Amour, complicité & intimité","QUESTION","Quelle forme de tendresse aimerais-tu recevoir davantage ?",""],
+["Amour, complicité & intimité","QUESTION","Quelle partie de notre complicité aimerais-tu retrouver ?",""],
+["Amour, complicité & intimité","QUESTION","Quelle est ta manière préférée de recevoir de l'affection ?",""],
+["Amour, complicité & intimité","QUESTION","Qu'est-ce qui te permet de te sentir suffisamment en confiance pour être vulnérable avec moi ?",""],
+["Amour, complicité & intimité","QUESTION","Y a-t-il une nouvelle expérience romantique que tu aimerais vivre avec moi ?","Aucune réponse n'implique une obligation."],
+["Amour, complicité & intimité","DÉFI","Faites-vous un câlin de 60 secondes.","Si l'un de vous ne souhaite pas le faire, tenez-vous simplement la main."],
+["Amour, complicité & intimité","QUESTION","Qu'est-ce qui pourrait raviver notre complicité ?",""],
+["Amour, complicité & intimité","QUESTION","Aujourd'hui, qu'aimerais-tu que je sache sur tes besoins affectifs ?",""],
+
+["Notre nouveau chapitre","QUESTION","Où aimerais-tu nous voir dans cinq ans ?",""],
+["Notre nouveau chapitre","QUESTION","Quel rêve aimerais-tu construire avec moi ?",""],
+["Notre nouveau chapitre","QUESTION","Quel projet familial aimerais-tu réaliser avec nos filles ?",""],
+["Notre nouveau chapitre","QUESTION","Quelle valeur aimerais-tu que nos filles voient dans notre couple ?",""],
+["Notre nouveau chapitre","QUESTION","Qu'aimerais-tu que nous protégions toujours, même lorsque la vie devient difficile ?",""],
+["Notre nouveau chapitre","QUESTION","Quelle habitude pourrait changer positivement notre quotidien ?",""],
+["Notre nouveau chapitre","QUESTION","Qu'es-tu prêt(e) à faire différemment pour notre couple ?",""],
+["Notre nouveau chapitre","QUESTION","De quoi as-tu besoin de ma part pour croire davantage en notre avenir ?",""],
+["Notre nouveau chapitre","DÉFI","Chacun fait une promesse réaliste pour les 30 prochains jours.","Une promesse que l'on peut réellement tenir."],
+["Notre nouveau chapitre","QUESTION","Après tout ce que nous avons vécu, pourquoi veux-tu encore essayer avec moi ? ❤️","Prenez le temps de répondre sans vous interrompre."]
+];
+
+let role=null, room="", name="", channel=null, state=null, clientId=Math.random().toString(36).slice(2);
+const savedRoom = sessionStorage.getItem("rn_room");
+if(savedRoom){ $("roomInput").value=savedRoom; }
+
+function newCode(){ return Math.random().toString(36).slice(2,8).toUpperCase(); }
+function baseState(hostName){return {status:"waiting",index:0,players:{host:{name:hostName,online:true},guest:null},answers:{},history:[],paused:false};}
+function renderGame(){
+  const q=questions[state.index];
+  $("stage").textContent=q[0]; $("counter").textContent=`Carte ${state.index+1} / ${questions.length}`;
+  $("type").textContent=q[1]==="DÉFI"?"✨ DÉFI":"💬 QUESTION"; $("question").textContent=q[2]; $("hint").textContent=q[3]||"";
+  $("answer").value=""; $("progressBar").style.width=((state.index+1)/questions.length*100)+"%";
+  const turn = state.index%2===0 ? "host":"guest";
+  $("turnPill").textContent = role===turn ? "Ton tour" : `Tour de ${turn==="host"?state.players.host?.name:"ton/ta partenaire"}`;
+  $("submitBtn").disabled = role!==turn || state.status!=="playing";
+  $("passBtn").disabled = role!==turn || state.status!=="playing";
+  if(role!==turn) msg("gameMsg","Attends la réponse de ton/ta partenaire…");
+  else msg("gameMsg","C'est ton tour. Réponds avec sincérité ❤️","ok");
+}
+function renderWaiting(){
+  $("roomCode").textContent=room;
+  const both=!!state.players.guest;
+  $("peopleStatus").textContent=both?`${state.players.host.name} + ${state.players.guest.name} sont connectés ❤️`:`${state.players.host.name} est connecté. En attente du deuxième joueur…`;
+  $("startHostBtn").classList.toggle("hidden",!(role==="host"&&both));
+}
+async function broadcast(event,payload){ await channel.send({type:"broadcast",event,payload}); }
+async function publish(){ await broadcast("state",{from:clientId,state}); }
+async function setupRoom(){
+  channel=supabase.channel("rn-"+room,{config:{presence:{key:clientId}}});
+  channel.on("broadcast",{event:"hello"},async ({payload})=>{ if(role==="host") await broadcast("state",{from:clientId,state}); });
+  channel.on("broadcast",{event:"state"},({payload})=>{ if(payload?.from===clientId)return; state=payload.state; updateScreen(); });
+  channel.on("broadcast",{event:"action"},async ({payload})=>{ if(role!=="host"||payload?.from===clientId)return; handleHostAction(payload.action,payload.value); });
+  channel.on("presence",{event:"join"},({newPresences})=>{ if(role==="host"&&state.players.guest===null&&newPresences?.length){ renderWaiting(); }});
+  await channel.subscribe(async status=>{
+    if(status!=="SUBSCRIBED"){msg("homeMsg","Impossible de se connecter au service temps réel. Vérifie ta configuration Supabase.","warn");$("homeMsg").classList.remove("hidden");return;}
+    await channel.track({name,role,clientId});
+    if(role==="guest") await broadcast("hello",{from:clientId});
+    updateScreen();
+  });
+}
+function updateScreen(){
+  if(state.status==="waiting"){show("waiting");renderWaiting();}
+  else if(state.status==="paused"){show("paused");}
+  else if(state.status==="finished"){show("summary");renderSummary();}
+  else {show("game");renderGame();}
+}
+async function handleHostAction(action,value){
+  if(action==="join"){
+    if(!state.players.guest){state.players.guest={name:value,online:true};await publish();renderWaiting();}
+    return;
+  }
+  if(action==="start"){if(state.players.guest){state.status="playing";state.index=0;await publish();updateScreen();}return;}
+  if(action==="answer"||action==="pass"){
+    const key=`${state.index}-${role}`;
+    state.answers[key]= action==="pass"?"[Pass]":value;
+    state.history.push({index:state.index,role,answer:state.answers[key]});
+    if(state.index<questions.length-1) state.index++;
+    else state.status="finished";
+    await publish();updateScreen();
+    return;
+  }
+  if(action==="pause"){state.status="paused";await publish();updateScreen();return;}
+  if(action==="resume"){state.status="playing";await publish();updateScreen();return;}
+  if(action==="finish"){state.status="finished";await publish();updateScreen();return;}
+}
+function sendAction(action,value){ return broadcast("action",{from:clientId,action,value}); }
+function renderSummary(){
+  const total=state.history?.length||0;
+  const passed=(state.history||[]).filter(x=>x.answer==="[Pass]").length;
+  $("summaryText").innerHTML=`<p>Vous avez parcouru <b>${total}</b> carte(s), avec <b>${passed}</b> passage(s).</p><p class="muted">Le plus important n'est pas le nombre de réponses, mais les conversations que vous allez continuer après le jeu.</p>`;
+}
+
+$("createBtn").onclick=()=>{$("createBox").classList.remove("hidden");$("joinBox").classList.add("hidden");};
+$("joinBtn").onclick=()=>{$("joinBox").classList.remove("hidden");$("createBox").classList.add("hidden");};
+$("createConfirm").onclick=async()=>{
+ name=$("hostName").value.trim()||"Partenaire 1";role="host";room=newCode();state=baseState(name);
+ sessionStorage.setItem("rn_room",room); await setupRoom(); show("waiting");renderWaiting();
+};
+$("joinConfirm").onclick=async()=>{
+ room=$("roomInput").value.trim().toUpperCase();name=$("joinName").value.trim()||"Partenaire 2";
+ if(!/^[A-Z0-9]{4,8}$/.test(room)){msg("homeMsg","Entre un code valide.","warn");$("homeMsg").classList.remove("hidden");return;}
+ role="guest";sessionStorage.setItem("rn_room",room);state=baseState("Partenaire 1");await setupRoom();show("waiting");await sendAction("join",name);
+};
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(room);$("copyBtn").textContent="Code copié ✓";setTimeout(()=>$("copyBtn").textContent="Copier le code",1500)}catch{prompt("Copie ce code :",room)}};
+$("startHostBtn").onclick=()=>sendAction("start");
+$("submitBtn").onclick=()=>{const a=$("answer").value.trim();if(!a){msg("gameMsg","Écris ta réponse avant d'envoyer.","warn");return}sendAction("answer",a)};
+$("passBtn").onclick=()=>sendAction("pass");
+$("pauseBtn").onclick=()=>sendAction("pause");
+$("resumeBtn").onclick=()=>sendAction("resume");
+$("finishBtn").onclick=()=>sendAction("finish");
+$("closeBtn").onclick=()=>{sessionStorage.removeItem("rn_room");location.reload()};
+$("leaveWaitBtn").onclick=()=>location.reload();
+</script>
+</body>
+</html>

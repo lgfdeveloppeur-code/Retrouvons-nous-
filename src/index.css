@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-linen: #FAF8F5;
+  --color-linen-deep: #F2EDE6;
+  --color-ink: #1E1821;
+  --color-muted: #6A5F69;
+  --color-hairline: #E6DFD5;
+  --color-wine: #7C223D;
+  --color-wine-dark: #641B31;
+  --color-wine-soft: #F5ECEF;
+  --color-sage: #2E5A46;
+  --color-sage-soft: #ECF3EF;
+}
+
+/* ---------- Live Multi-Theme System (Bordeaux / Forêt / Ambre / Velours Nuit) ---------- */
+html[data-theme="foret"] {
+  --t-bg: #F4F7F4;
+  --t-bg-soft: #ECF1EC;
+  --t-card: #FFFFFF;
+  --t-ink: #15221C;
+  --t-muted: #52665D;
+  --t-border: #D5E0DA;
+  --t-accent: #245440;
+  --t-accent-hover: #1B4030;
+  --t-accent-soft: #E5F0EA;
+  --t-secondary: #8A692C;
+  --t-secondary-hover: #6E521F;
+  --t-gold-bg: #F6F1E4;
+  --t-gold-border: #DFD2B5;
+  --t-gold-text: #7A5A1F;
+}
+
+html[data-theme="ocre"] {
+  --t-bg: #FBF6EE;
+  --t-bg-soft: #F2E8D9;
+  --t-card: #FFFDF9;
+  --t-ink: #271A12;
+  --t-muted: #6E5A4D;
+  --t-border: #E7D8C5;
+  --t-accent: #8B4A23;
+  --t-accent-hover: #703919;
+  --t-accent-soft: #F6E9DF;
+  --t-secondary: #375A4C;
+  --t-secondary-hover: #29453A;
+  --t-gold-bg: #F8EFE0;
+  --t-gold-border: #E0CCA9;
+  --t-gold-text: #7E4E1B;
+}
+
+html[data-theme="nuit"] {
+  --t-bg: #161318;
+  --t-bg-soft: #1E1A22;
+  --t-card: #221D26;
+  --t-ink: #F2ECF0;
+  --t-muted: #B6A9B2;
+  --t-border: #39313F;
+  --t-accent: #A83B58;
+  --t-accent-hover: #8F2F49;
+  --t-accent-soft: #362029;
+  --t-secondary: #4E8F72;
+  --t-secondary-hover: #3D735B;
+  --t-gold-bg: #2E261A;
+  --t-gold-border: #55452B;
+  --t-gold-text: #E2BE78;
+}
+
+html[data-theme="foret"],
+html[data-theme="ocre"],
+html[data-theme="nuit"] {
+  background-color: var(--t-bg);
+  color: var(--t-ink);
+}
+
+html[data-theme="foret"] body,
+html[data-theme="ocre"] body,
+html[data-theme="nuit"] body {
+  background-color: var(--t-bg) !important;
+  color: var(--t-ink) !important;
+}
+
+/* Surface & header overrides */
+html[data-theme="foret"] .bg-\[\#FAF8F5\],
+html[data-theme="ocre"] .bg-\[\#FAF8F5\],
+html[data-theme="nuit"] .bg-\[\#FAF8F5\] {
+  background-color: var(--t-bg) !important;
+}
+
+html[data-theme="foret"] .bg-\[\#FAF8F5\]\/95,
+html[data-theme="ocre"] .bg-\[\#FAF8F5\]\/95,
+html[data-theme="nuit"] .bg-\[\#FAF8F5\]\/95 {
+  background-color: color-mix(in srgb, var(--t-bg) 95%, transparent) !important;
+}
+
+html[data-theme="foret"] .bg-white,
+html[data-theme="ocre"] .bg-white,
+html[data-theme="nuit"] .bg-white {
+  background-color: var(--t-card) !important;
+}
+
+html[data-theme="foret"] .bg-\[\#F2EDE6\],
+html[data-theme="ocre"] .bg-\[\#F2EDE6\],
+html[data-theme="nuit"] .bg-\[\#F2EDE6\] {
+  background-color: var(--t-bg-soft) !important;
+}
+
+/* Typography ink & muted overrides */
+html[data-theme="foret"] .text-\[\#1E1821\],
+html[data-theme="ocre"] .text-\[\#1E1821\],
+html[data-theme="nuit"] .text-\[\#1E1821\] {
+  color: var(--t-ink) !important;
+}
+
+html[data-theme="foret"] .text-\[\#6A5F69\],
+html[data-theme="ocre"] .text-\[\#6A5F69\],
+html[data-theme="nuit"] .text-\[\#6A5F69\] {
+  color: var(--t-muted) !important;
+}
+
+html[data-theme="foret"] .border-\[\#E6DFD5\],
+html[data-theme="ocre"] .border-\[\#E6DFD5\],
+html[data-theme="nuit"] .border-\[\#E6DFD5\] {
+  border-color: var(--t-border) !important;
+}
+
+/* Primary accent overrides */
+html[data-theme="foret"] .bg-\[\#7C223D\],
+html[data-theme="ocre"] .bg-\[\#7C223D\],
+html[data-theme="nuit"] .bg-\[\#7C223D\] {
+  background-color: var(--t-accent) !important;
+}
+
+html[data-theme="foret"] .hover\:bg-\[\#641B31\]:hover,
+html[data-theme="ocre"] .hover\:bg-\[\#641B31\]:hover,
+html[data-theme="nuit"] .hover\:bg-\[\#641B31\]:hover {
+  background-color: var(--t-accent-hover) !important;
+}
+
+html[data-theme="foret"] .text-\[\#7C223D\],
+html[data-theme="ocre"] .text-\[\#7C223D\],
+html[data-theme="nuit"] .text-\[\#7C223D\] {
+  color: var(--t-accent) !important;
+}
+
+html[data-theme="foret"] .border-\[\#7C223D\],
+html[data-theme="ocre"] .border-\[\#7C223D\],
+html[data-theme="nuit"] .border-\[\#7C223D\] {
+  border-color: var(--t-accent) !important;
+}
+
+html[data-theme="foret"] .bg-\[\#F5ECEF\],
+html[data-theme="ocre"] .bg-\[\#F5ECEF\],
+html[data-theme="nuit"] .bg-\[\#F5ECEF\] {
+  background-color: var(--t-accent-soft) !important;
+}
+
+/* Secondary sage / gold accents */
+html[data-theme="foret"] .bg-\[\#2E5A46\],
+html[data-theme="ocre"] .bg-\[\#2E5A46\],
+html[data-theme="nuit"] .bg-\[\#2E5A46\] {
+  background-color: var(--t-secondary) !important;
+}
+
+html[data-theme="foret"] .hover\:bg-\[\#234737\]:hover,
+html[data-theme="ocre"] .hover\:bg-\[\#234737\]:hover,
+html[data-theme="nuit"] .hover\:bg-\[\#234737\]:hover {
+  background-color: var(--t-secondary-hover) !important;
+}
+
+html[data-theme="foret"] .text-\[\#2E5A46\],
+html[data-theme="ocre"] .text-\[\#2E5A46\],
+html[data-theme="nuit"] .text-\[\#2E5A46\] {
+  color: var(--t-secondary) !important;
+}
+
+html[data-theme="foret"] .border-\[\#2E5A46\],
+html[data-theme="ocre"] .border-\[\#2E5A46\],
+html[data-theme="nuit"] .border-\[\#2E5A46\] {
+  border-color: var(--t-secondary) !important;
+}
+
+html[data-theme="foret"] .bg-\[\#F7F1E3\],
+html[data-theme="ocre"] .bg-\[\#F7F1E3\],
+html[data-theme="nuit"] .bg-\[\#F7F1E3\] {
+  background-color: var(--t-gold-bg) !important;
+}
+
+html[data-theme="foret"] .border-\[\#E1D2B4\],
+html[data-theme="ocre"] .border-\[\#E1D2B4\],
+html[data-theme="nuit"] .border-\[\#E1D2B4\] {
+  border-color: var(--t-gold-border) !important;
+}
+
+html[data-theme="foret"] .text-\[\#8E6524\],
+html[data-theme="ocre"] .text-\[\#8E6524\],
+html[data-theme="nuit"] .text-\[\#8E6524\] {
+  color: var(--t-gold-text) !important;
+}
+
+/* Keep dark-theme readability crisp on inputs & inverted primary buttons */
+html[data-theme="nuit"] input,
+html[data-theme="nuit"] textarea,
+html[data-theme="nuit"] select {
+  background-color: #1B171F !important;
+  color: #F2ECF0 !important;
+  border-color: #3E3545 !important;
+}
+
+html[data-theme="nuit"] .bg-\[\#1E1821\] {
+  background-color: #F2ECF0 !important;
+  color: #161318 !important;
+}
+
+html[data-theme="nuit"] .bg-\[\#ECF3EF\] {
+  background-color: #1B2C24 !important;
+}
+
+html[data-theme="nuit"] .border-\[\#B8D2C3\] {
+  border-color: #315444 !important;
+}
+
+html[data-theme="nuit"] .bg-\[\#FDF2F2\] {
+  background-color: #2E1A1E !important;
+}
+
+html[data-theme="nuit"] .border-\[\#EBCBCB\] {
+  border-color: #5C2B33 !important;
+}
+
+html[data-theme="nuit"] .text-\[\#8E1C2E\] {
+  color: #F19AA8 !important;
+}
+
+html[data-theme="nuit"] .border-\[\#D9BD82\] {
+  border-color: #A88749 !important;
+}
+
+html[data-theme="nuit"] .border-\[\#9CC0AE\] {
+  border-color: #4E8F72 !important;
+}
+
+html[data-theme="nuit"] .bg-\[\#ECE6DD\] {
+  background-color: #2E2833 !important;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-linen);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled), a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gentle-reveal {
+  animation: gentleReveal 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}

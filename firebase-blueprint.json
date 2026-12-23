@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Couple Room",
+      "description": "A private real-time game session strictly locked to two participants (host and guest).",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "guestUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "guestName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "participantUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["waiting", "playing", "paused", "finished"] },
+        "selectedChapterIds": { "type": "array" },
+        "currentIndex": { "type": "integer" },
+        "totalCards": { "type": "integer" },
+        "hostAnsweredCount": { "type": "integer" },
+        "guestAnsweredCount": { "type": "integer" },
+        "currentCardHostDone": { "type": "boolean" },
+        "currentCardGuestDone": { "type": "boolean" },
+        "revealedCardIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "hostUid", "hostName", "guestUid", "guestName", "participantUids", "status", "selectedChapterIds", "currentIndex", "totalCards", "hostAnsweredCount", "guestAnsweredCount", "currentCardHostDone", "currentCardGuestDone", "revealedCardIds", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Card Submission",
+      "description": "A single partner's private answer or pass sealed until both submit.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" },
+        "cardId": { "type": "string", "minLength": 3, "maxLength": 3, "pattern": "^c[0-9]{2}$" },
+        "role": { "type": "string", "enum": ["host", "guest"] },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "text": { "type": "string", "minLength": 0, "maxLength": 1200 },
+        "passed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "cardId", "role", "authorUid", "text", "passed", "createdAt", "updatedAt"]
+    },
+    "MissionNote": {
+      "title": "Seven-Day Mission Note",
+      "description": "Shared 7-day concrete commitment chosen by the couple.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "text": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "text", "authorUid", "authorName", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message or Photo",
+      "description": "Real-time text or compressed JPEG photo shared between the two room partners.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "role": { "type": "string", "enum": ["host", "guest"] },
+        "kind": { "type": "string", "enum": ["text", "photo"] },
+        "text": { "type": "string", "maxLength": 800 },
+        "photoDataUrl": { "type": "string", "maxLength": 380000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "authorUid", "authorName", "role", "kind", "text", "photoDataUrl", "createdAt"]
+    },
+    "WhatsAppRequest": {
+      "title": "Encrypted WhatsApp Contact Request",
+      "description": "AES-256-GCM encrypted phone number awaiting Admin approval before unlocking WhatsApp & call buttons.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "requesterName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ciphertext": { "type": "string", "maxLength": 1024 },
+        "iv": { "type": "string", "maxLength": 128 },
+        "salt": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "revoked"] },
+        "adminNote": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "requesterUid", "requesterName", "ciphertext", "iv", "salt", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "Couple Calendar Ritual",
+      "description": "Personalized scheduled dialogue, date night, or ritual with reminder.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time": { "type": "string", "pattern": "^[0-9]{2}:[0-9]{2}$" },
+        "category": { "type": "string", "enum": ["dialogue", "rendez_vous", "tendresse", "defi"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "reminderMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "date", "time", "category", "note", "reminderMinutes", "completed", "createdAt", "updatedAt"]
+    },
+    "LoyaltyState": {
+      "title": "Loyalty Points State",
+      "description": "Duo loyalty points, daily streak, milestones, and redeemed reward coupons.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "points": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "lastActiveDate": { "type": "string" },
+        "completedRituals": { "type": "integer" },
+        "revealedCardsTotal": { "type": "integer" },
+        "breathingSessions": { "type": "integer" },
+        "missionsSaved": { "type": "integer" },
+        "redeemedRewardIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "points", "streakDays", "lastActiveDate", "completedRituals", "revealedCardsTotal", "breathingSessions", "missionsSaved", "redeemedRewardIds", "updatedAt"]
+    },
+    "PublicConfig": {
+      "title": "Public App Configuration",
+      "description": "Maintenance flag, welcome announcement, loyalty multiplier, and feature toggles.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "announcement": { "type": "string", "maxLength": 240 },
+        "loyaltyMultiplier": { "type": "number" },
+        "chatEnabled": { "type": "boolean" },
+        "photosEnabled": { "type": "boolean" },
+        "videoEnabled": { "type": "boolean" },
+        "whatsappEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["maintenanceMode", "announcement", "loyaltyMultiplier", "chatEnabled", "photosEnabled", "videoEnabled", "whatsappEnabled", "updatedAt"]
+    },
+    "AdminSecret": {
+      "title": "Admin Access Code Hash",
+      "description": "Salted SHA-256 hash of the modifiable unique admin access code (admin-only).",
+      "type": "object",
+      "properties": {
+        "passcodeHash": { "type": "string" },
+        "passcodeSalt": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["passcodeHash", "passcodeSalt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomCode}": { "schema": { "$ref": "Room" }, "description": "Private 2-partner rooms." },
+    "/rooms/{roomCode}/submissions/{submissionId}": { "schema": { "$ref": "Submission" }, "description": "Sealed answers." },
+    "/rooms/{roomCode}/notes/{noteId}": { "schema": { "$ref": "MissionNote" }, "description": "7-day mission." },
+    "/rooms/{roomCode}/messages/{messageId}": { "schema": { "$ref": "ChatMessage" }, "description": "Real-time chat and photos." },
+    "/rooms/{roomCode}/whatsappRequests/{reqId}": { "schema": { "$ref": "WhatsAppRequest" }, "description": "Encrypted WhatsApp contact requests." },
+    "/users/{uid}/events/{eventId}": { "schema": { "$ref": "CalendarEvent" }, "description": "Personalized couple schedule." },
+    "/users/{uid}/meta/{docId}": { "schema": { "$ref": "LoyaltyState" }, "description": "Loyalty points and streaks." },
+    "/adminConfig/public": { "schema": { "$ref": "PublicConfig" }, "description": "Maintenance and feature flags." },
+    "/adminConfig/secret": { "schema": { "$ref": "AdminSecret" }, "description": "Admin-only salted passcode hash." }
+  }
+}
